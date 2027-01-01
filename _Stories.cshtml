@@ -1,0 +1,22 @@
+@model IEnumerable<Article>
+@foreach (var item in Model)
+{
+    <article>
+        <small>@item.Category</small>
+        <h2><a asp-route="articleDetails" asp-route-id="@item.ArticleID" asp-route-year="@item.CreatedDate.Year" asp-route-slug="@item.Slug">@item.Title</a></h2>
+        <p class="excerpt">@item.Content</p>
+        <div class="meta">@if (!string.IsNullOrEmpty(item.AuthorName))
+        {
+            <a asp-route="writerPage" asp-route-name="@item.AuthorName">@item.AuthorName</a>
+        } &nbsp; @item.CreatedDate.ToString("dd MMM yyyy") &middot; @item.Views views</div>
+        @if (ViewData["Desk"] is true)
+        {
+            <div class="actions">
+                <a href="/Article/Edit/@item.ArticleID">Edit</a>
+                <form asp-controller="Article" asp-action="Delete" asp-route-id="@item.ArticleID" method="post" class="delete-form">
+                    <button class="link">Delete</button>
+                </form>
+            </div>
+        }
+    </article>
+}

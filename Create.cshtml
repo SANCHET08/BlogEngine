@@ -1,0 +1,40 @@
+@model BlogEngine.Models.Article
+
+@{ ViewData["Title"] = "Create article"; }
+<h1>Write an article</h1>
+
+<form class="editor" action="/Article/Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label for="Title">Article Title</label>
+        <input asp-for="Title" required />
+    <span asp-validation-for="Title" role="alert"></span>
+    </div>
+
+    
+
+    <div>
+        <label for="Content">Content</label>
+        <textarea asp-for="Content" required></textarea>
+    <span asp-validation-for="Content" role="alert"></span>
+    </div>
+
+    
+
+    <div>
+        <label for="Category">Category</label>
+        <input asp-for="Category" required />
+    <span asp-validation-for="Category" role="alert"></span>
+    </div>
+
+    
+
+    <partial name="_ArticleReview" model="Model" />
+    <button type="submit">Publish article</button>
+
+</form>
+
+
+
+<a href="/Article/Desk">Back to my desk</a>

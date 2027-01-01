@@ -1,0 +1,18 @@
+@model BlogEngine.Models.Article
+
+@{
+    ViewData["Title"] = Model.Title;
+    var summary = System.Text.RegularExpressions.Regex.Replace(Model.Content.Trim(), @"\s+", " ");
+    ViewData["Description"] = summary[..Math.Min(160, summary.Length)];
+    ViewData["Canonical"] = Url.RouteUrl("articleDetails", new { year = Model.CreatedDate.Year, id = Model.ArticleID, slug = Model.Slug });
+}
+<article class="reading">
+    <small>@Model.Category</small>
+    <h1>@Model.Title</h1>
+    <div class="meta">@if (!string.IsNullOrEmpty(Model.AuthorName))
+        {
+            <a asp-route="writerPage" asp-route-name="@Model.AuthorName">@Model.AuthorName</a>
+        } &nbsp; @Model.CreatedDate.ToString("dd MMM yyyy") &middot; @Model.Views views</div>
+    <p>@Model.Content</p>
+    <a class="more" href="/Article">Explore more articles &rarr;</a>
+</article>

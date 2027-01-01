@@ -1,0 +1,36 @@
+@model BlogEngine.Models.Article
+
+@{ ViewData["Title"] = "Edit article"; }
+<h1>Edit Article</h1>
+
+<form class="editor" action="/Article/Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="ArticleID" value="@Model.ArticleID" />
+
+    <label for="Title">Title</label>
+    <input asp-for="Title" required />
+    <span asp-validation-for="Title" role="alert"></span>
+
+    
+
+    <label for="Content">Content</label>
+    <textarea asp-for="Content" required></textarea>
+    <span asp-validation-for="Content" role="alert"></span>
+
+    
+
+    <label for="Category">Category</label>
+    <input asp-for="Category" required />
+    <span asp-validation-for="Category" role="alert"></span>
+
+    
+
+    <partial name="_ArticleReview" model="Model" />
+    <button type="submit">Publish changes</button>
+
+</form>
+
+
+
+<a href="/Article/Desk">Back to my desk</a>

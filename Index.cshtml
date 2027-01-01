@@ -1,0 +1,19 @@
+@model IEnumerable<Article>
+@{ ViewData["Title"] ??= "All articles"; }
+@if (ViewData["Desk"] is true)
+{
+    <small>Signed in as @User.Identity?.Name</small>
+}
+<h1>@ViewData["Title"]</h1>
+@if (ViewData["Desk"] is true)
+{
+    <partial name="_Desk" model="Model" />
+}
+@if (!Model.Any())
+{
+    <p>No articles yet.</p>
+}
+else
+{
+    <partial name="_Stories" model="Model" />
+}

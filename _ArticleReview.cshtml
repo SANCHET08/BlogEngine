@@ -1,0 +1,36 @@
+@model Article
+<aside aria-label="Search preview">
+    <h3>Search preview</h3>
+    <strong id="preview-title"></strong>
+    <p id="preview-description"></p>
+</aside>
+@if (ViewData["Matches"] is Dictionary<int, string> matches && Model != null)
+{
+    var lines = Model.Content.ReplaceLineEndings("\n").Split('\n');
+    <section role="alert">
+        <h3>Review matching text</h3>
+        <p>These lines also appear in other articles on this blog. Check quotations and citations before saving.</p>
+        @foreach (var match in matches.OrderBy(pair => pair.Key))
+        {
+            <p><mark>@lines[match.Key]</mark> &mdash; @match.Value</p>
+        }
+        <button type="submit" name="reviewed" value="true" id="confirm-review">Publish after review</button>
+    </section>
+}
+<script>
+    (() => {
+        const title = document.getElementById("Title");
+        const body = document.getElementById("Content");
+        function preview() {
+            document.getElementById("preview-title").textContent = title.value || "Article title";
+            document.getElementById("preview-description").textContent =
+                body.value.trim().replace(/\s+/g, " ").slice(0, 160);
+        }
+        title.addEventListener("input", preview);
+        body.addEventListener("input", () => {
+            document.getElementById("confirm-review")?.remove();
+            preview();
+        });
+        preview();
+    })();
+</script>

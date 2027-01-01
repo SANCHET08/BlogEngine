@@ -1,0 +1,44 @@
+@model IEnumerable<Article>
+@{
+    var top = Model.OrderByDescending(a => a.Views).FirstOrDefault();
+    var saved = ViewData["Theme"] as string ?? "paper";
+}
+<section class="metrics" aria-label="Publication statistics">
+    <div><small>Published</small><strong>@Model.Count()</strong></div>
+    <div><small>Article views</small><strong>@Model.Sum(a => (long)a.Views)</strong></div>
+    <div><small>Most viewed</small>
+    @if (top != null && top.Views > 0)
+    {
+        <a asp-route="articleDetails" asp-route-year="@top.CreatedDate.Year" asp-route-id="@top.ArticleID" asp-route-slug="@top.Slug">@top.Title (@top.Views)</a>
+    }
+    else { <span>No views yet</span> }
+    </div>
+</section>
+<div class="tools">
+    <a class="pill" href="/Article/Create">Write an article</a>
+    @if (Model.Any(a => a.AuthorName == User.Identity?.Name))
+    {
+        <a asp-route="writerPage" asp-route-name="@User.Identity?.Name">View my blog &nearr;</a>
+    }
+    <a href="/Article/Archive">Download @(User.IsInRole("Admin") ? "all" : "my") articles (.json)</a>
+</div>
+<details class="design">
+    <summary>Customize my blog</summary>
+    <p>Choose a layout for your personal page and articles.</p>
+    <form asp-action="Design" method="post">
+        <div id="theme-picker" data-current="@saved">
+            <label for="theme">Layout</label>
+            <select name="theme" id="theme" ng-model="layout">
+                <option value="paper" selected="@(saved == "paper")">Paper</option>
+                <option value="journal" selected="@(saved == "journal")">Journal</option>
+                <option value="midnight" selected="@(saved == "midnight")">Midnight</option>
+            </select>
+            <div class="sample @saved" ng-class="layout">
+                <small>Preview</small>
+                <h2>Notes from the city</h2>
+                <p>A quiet walk before the first train.</p>
+            </div>
+        </div>
+        <button>Save layout</button>
+    </form>
+</details>

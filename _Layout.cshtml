@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>@(ViewData["Title"] is string title ? $"{title} | Blog Engine" : "Blog Engine")</title>
+    @if (ViewData["Description"] is string description)
+    {
+        <meta name="description" content="@description" />
+    }
+    @if (ViewData["Canonical"] is string canonical)
+    {
+        <link rel="canonical" href="@canonical" />
+    }
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+
+    <link rel="stylesheet" href="/css/bundle.css" asp-append-version="true" />
+</head>
+
+<body class="@(ViewData["Theme"] ?? "paper")">
+
+    <header>
+        <a class="brand" href="/">BlogEngine<span>.</span></a>
+        <nav>
+            <a href="/Article">Explore</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a href="/Article/Desk">@(User.IsInRole("Admin") ? "Admin" : "My articles")</a>
+                <a class="pill" href="/Article/Create">Write</a>
+                <form asp-controller="Account" asp-action="Logout" method="post"><button class="link">Sign out</button></form>
+            }
+            else
+            {
+                <a class="pill" href="/Account/Login">Sign in</a>
+            }
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>BlogEngine &middot; @DateTime.Today.Year</p>
+    </footer>
+
+    @if (ViewData["Desk"] is true)
+    {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    }
+    <script src="/js/bundle.js" asp-append-version="true"></script>
+
+</body>
+</html>

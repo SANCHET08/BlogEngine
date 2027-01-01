@@ -1,0 +1,17 @@
+@model List<Article>
+@{ ViewData["Title"] = "Latest stories"; }
+<small>Independent writing &nbsp; / &nbsp; @DateTime.Today.ToString("MMMM yyyy")</small>
+<h1>Latest stories</h1>
+@if (ViewData["Unavailable"] is true)
+{
+    <p>Latest stories are temporarily unavailable.</p>
+}
+else if (Model.Count == 0)
+{
+    <p>No stories yet. <a href="/Article/Create">Write the first article</a></p>
+}
+else
+{
+    <section class="front"><partial name="_Stories" model="Model" /></section>
+    <a class="more" href="/Article">Explore all articles &rarr;</a>
+}
